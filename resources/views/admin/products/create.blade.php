@@ -73,6 +73,7 @@
                                     <option value="">Chọn đơn vị</option>
                                     <option value="kg" {{ old('unit') == 'kg' ? 'selected' : '' }}>Kilogram (kg)</option>
                                     <option value="gram" {{ old('unit') == 'gram' ? 'selected' : '' }}>Gram (g)</option>
+                                    <option value="quả" {{ old('unit') == 'quả' ? 'selected' : '' }}>Quả</option>
                                     <option value="bó" {{ old('unit') == 'bó' ? 'selected' : '' }}>Bó</option>
                                     <option value="gói" {{ old('unit') == 'gói' ? 'selected' : '' }}>Gói</option>
                                     <option value="hộp" {{ old('unit') == 'hộp' ? 'selected' : '' }}>Hộp</option>

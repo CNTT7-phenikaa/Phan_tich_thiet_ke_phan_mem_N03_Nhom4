@@ -27,6 +27,7 @@ class UserController extends Controller
             'phone' => 'required|string|max:20',
             'birthday' => 'nullable|date|before:today',
             'gender' => 'nullable|in:male,female,other',
+            'address' => 'nullable|string|max:255'
         ]);
 
         $user = Auth::user();
@@ -35,6 +36,7 @@ class UserController extends Controller
         $user->phone = $request->input('phone');
         $user->date_of_birth = $request->input('birthday');
         $user->gender = $request->input('gender');
+        $user->address = $request->input('address');
 
         $user->save();
 

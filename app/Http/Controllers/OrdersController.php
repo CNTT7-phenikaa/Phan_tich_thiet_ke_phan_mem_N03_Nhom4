@@ -81,6 +81,13 @@ class OrdersController extends Controller
                 $paymentStatus = 'unpaid';
                 $status = 'pending';
             }
+            // Chuẩn hóa địa chỉ giao hàng (snapshot lấy từ user nếu form trống)
+            $addressInput = trim((string) $request->input('address', ''));
+            $address = $addressInput !== '' ? $addressInput : ($user->address ?? '');
+            $address = trim((string) $address);
+            if ($address === '') {
+                $address = 'Không có địa chỉ';
+            }
 
             // Tạo đơn hàng
             $order = Order::create([
@@ -89,7 +96,7 @@ class OrdersController extends Controller
                 'status'         => $status,
                 'payment_status' => $paymentStatus,
                 'payment_method' => $paymentMethod,
-                'address'        => $request->input('address', 'Không có địa chỉ'),
+                'address'        => $address,
                 'delivery_date'  => $request->input('delivery_date', null),
             ]);
 

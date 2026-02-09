@@ -103,6 +103,13 @@
                             <input class="form-check-input" type="radio" name="gender" id="other" value="other" {{ old('gender', Auth::user()->gender) == 'other' ? 'checked' : '' }}>
                             <label class="form-check-label" for="other">Khác</label>
                         </div>
+                         <div class="mb-3">
+                        <label for="address" class="form-label">Địa chỉ mặc định</label>
+                        <textarea class="form-control @error('address') is-invalid @enderror" id="address" name="address" rows="3">{{ old('address', Auth::user()->address) }}</textarea>
+                        @error('address')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
                     </div>
 
                     <button type="submit" class="btn btn-success">Cập nhật thông tin</button>

@@ -91,6 +91,7 @@
                                     <option value="">Chọn đơn vị</option>
                                     <option value="kg" {{ old('unit', $product->unit) == 'kg' ? 'selected' : '' }}>Kilogram (kg)</option>
                                     <option value="gram" {{ old('unit', $product->unit) == 'gram' ? 'selected' : '' }}>Gram (g)</option>
+                                    <option value="quả" {{ old('unit', $product->unit) == 'quả' ? 'selected' : '' }}>Quả</option>
                                     <option value="bó" {{ old('unit', $product->unit) == 'bó' ? 'selected' : '' }}>Bó</option>
                                     <option value="gói" {{ old('unit', $product->unit) == 'gói' ? 'selected' : '' }}>Gói</option>
                                     <option value="hộp" {{ old('unit', $product->unit) == 'hộp' ? 'selected' : '' }}>Hộp</option>

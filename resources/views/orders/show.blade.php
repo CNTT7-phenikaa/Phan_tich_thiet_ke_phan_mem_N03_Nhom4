@@ -100,15 +100,15 @@
                                 <div class="col-md-6">
                                     <h6 class="text-muted mb-2">Người nhận</h6>
                                     <p class="mb-3">
-                                        <strong>{{ $order->shipping_name }}</strong><br>
-                                        <i class="fas fa-phone text-muted me-1"></i> {{ $order->shipping_phone }}
+                                        <strong>{{ $order->user?->name ?? "Khách hàng" }}</strong><br>
+                                        <i class="fas fa-phone text-muted me-1"></i> {{ $order->user?->phone ?? "Chưa có số điện thoại" }}
                                     </p>
                                 </div>
                                 <div class="col-md-6">
                                     <h6 class="text-muted mb-2">Địa chỉ giao hàng</h6>
                                     <p class="mb-3">
                                         <i class="fas fa-map-marker-alt text-muted me-1"></i>
-                                        {{ $order->shipping_address }}
+                                        {{ $order->address ?? "Chưa có địa chỉ" }}
                                     </p>
                                 </div>
                             </div>
@@ -186,3 +186,4 @@
 }
 </style>
 @endsection
+

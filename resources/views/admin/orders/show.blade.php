@@ -20,9 +20,9 @@
             <a href="{{ route('admin.orders.index') }}" class="btn btn-secondary">
                 <i class="fas fa-arrow-left"></i> Quay lại
             </a>
-            <button type="button" class="btn btn-primary" onclick="window.print()">
+            {{-- <button type="button" class="btn btn-primary" onclick="window.print()">
                 <i class="fas fa-print"></i> In đơn hàng
-            </button>
+            </button> --}}
         </div>
     </div>
 
@@ -72,7 +72,7 @@
                 @endif
             </div>
 
-            @if($order->status != 'cancelled' && $order->status != 'delivered')
+            {{-- @if($order->status != 'cancelled' && $order->status != 'delivered')
             <div class="mt-4">
                 <h6 class="mb-3">Cập nhật trạng thái:</h6>
                 <div class="btn-group" role="group">
@@ -100,7 +100,7 @@
                     </button>
                 </div>
             </div>
-            @endif
+            @endif --}}
         </div>
     </div>
 
@@ -118,7 +118,7 @@
                             <table class="table table-borderless">
                                 <tr>
                                     <td><strong>Mã đơn hàng:</strong></td>
-                                    <td>#{{ $order->order_code }}</td>
+                                    <td>#{{ $order->id }}</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Ngày đặt:</strong></td>
@@ -160,12 +160,7 @@
                                             @case('bank_transfer')
                                                 <span class="badge bg-info">Chuyển khoản ngân hàng</span>
                                                 @break
-                                            @case('momo')
-                                                <span class="badge bg-danger">Ví MoMo</span>
-                                                @break
-                                            @case('vnpay')
-                                                <span class="badge bg-primary">VNPay</span>
-                                                @break
+                                        
                                         @endswitch
                                     </td>
                                 </tr>
@@ -208,34 +203,42 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach($order->orderDetails as $item)
-                                <tr>
-                                    <td>
-                                        <div class="d-flex align-items-center">
-                                            @if($item->product && $item->product->image)
-                                                <img src="{{ asset('storage/products/' . $item->product->image) }}"
-                                                     alt="{{ $item->product_name }}"
-                                                     class="rounded me-3"
-                                                     style="width: 50px; height: 50px; object-fit: cover;">
-                                            @else
-                                                <div class="bg-light rounded me-3 d-flex align-items-center justify-content-center"
-                                                     style="width: 50px; height: 50px;">
-                                                    <i class="fas fa-image text-muted"></i>
+                                @foreach($order->orderItems as $detail)
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="me-3">
+                                                        @if($detail->product && $detail->product->image_url)
+                                                            <img src="{{ asset('storage/' . $detail->product->image_url) }}"
+                                                                 alt="{{ $detail->product->name }}"
+                                                                 class="rounded"
+                                                                 style="width: 60px; height: 60px; object-fit: cover;">
+                                                        @else
+                                                            <div class="bg-light rounded d-flex align-items-center justify-content-center"
+                                                                 style="width: 60px; height: 60px;">
+                                                                <i class="fas fa-image text-muted"></i>
+                                                            </div>
+                                                        @endif
+                                                    </div>
+                                                    <div>
+                                                        <h6 class="mb-1">{{ $detail->product?->name ?? $detail->product_name }}</h6>
+                                                        <small class="text-muted">
+                                                            {{ $detail->product?->category->name ?? 'Chưa phân loại' }}
+                                                        </small>
+                                                    </div>
                                                 </div>
-                                            @endif
-                                            <div>
-                                                <h6 class="mb-0">{{ $item->product_name }}</h6>
-                                                @if($item->product)
-                                                    <small class="text-muted">SKU: {{ $item->product->sku }}</small>
-                                                @endif
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>{{ number_format($item->price, 0, ',', '.') }}đ</td>
-                                    <td>{{ $item->quantity }}</td>
-                                    <td><strong>{{ number_format($item->price * $item->quantity, 0, ',', '.') }}đ</strong></td>
-                                </tr>
-                                @endforeach
+                                            </td>
+                                            <td class="text-center align-middle">
+                                                <span class="badge bg-light text-dark">{{ $detail->quantity }}</span>
+                                            </td>
+                                            <td class="text-end align-middle">
+                                                {{ number_format($detail->price, 0, ',', '.') }}đ
+                                            </td>
+                                            <td class="text-end align-middle">
+                                                <strong>{{ number_format($detail->price * $detail->quantity, 0, ',', '.') }}đ</strong>
+                                            </td>
+                                        </tr>
+                                        @endforeach
                             </tbody>
                         </table>
                     </div>
@@ -255,18 +258,18 @@
                         <div class="avatar-circle mb-2">
                             <i class="fas fa-user"></i>
                         </div>
-                        <h5 class="mb-1">{{ $order->customer_name }}</h5>
-                        <p class="text-muted small">{{ $order->customer_email }}</p>
+                        <h5 class="mb-1">{{ $order->user?->name ?? "Khách hàng" }}</h5>
+                        <p class="text-muted small">{{ $order->user?->email ?? "Chưa có email" }}</p>
                     </div>
 
                     <table class="table table-borderless table-sm">
                         <tr>
                             <td><i class="fas fa-phone text-muted me-2"></i></td>
-                            <td>{{ $order->customer_phone }}</td>
+                            <td>{{ $order->user?->phone ?? "Chưa có số điện thoại" }}</td>
                         </tr>
                         <tr>
                             <td><i class="fas fa-map-marker-alt text-muted me-2"></i></td>
-                            <td>{{ $order->shipping_address }}</td>
+                            <td>{{ $order->address ?? "Chưa có địa chỉ" }}</td>
                         </tr>
                         @if($order->user)
                         <tr>
@@ -280,13 +283,13 @@
                         @endif
                     </table>
 
-                    @if($order->user)
+                    {{-- @if($order->user)
                     <div class="mt-3">
                         <a href="{{ route('admin.users.show', $order->user->id) }}" class="btn btn-outline-primary btn-sm">
                             <i class="fas fa-user"></i> Xem hồ sơ khách hàng
                         </a>
                     </div>
-                    @endif
+                    @endif --}}
                 </div>
             </div>
 
@@ -299,7 +302,7 @@
                     <table class="table table-borderless">
                         <tr>
                             <td>Tạm tính:</td>
-                            <td class="text-end">{{ number_format($order->subtotal, 0, ',', '.') }}đ</td>
+                            <td class="text-end">{{ number_format($order->total_price, 0, ',', '.') }}đ</td>
                         </tr>
                         <tr>
                             <td>Phí vận chuyển:</td>
@@ -317,14 +320,14 @@
                         </tr>
                         <tr class="border-top">
                             <td><strong>Tổng cộng:</strong></td>
-                            <td class="text-end"><strong class="text-success fs-5">{{ number_format($order->total_amount, 0, ',', '.') }}đ</strong></td>
+                            <td class="text-end"><strong class="text-success fs-5">{{ number_format($order->total_price, 0, ',', '.') }}đ</strong></td>
                         </tr>
                     </table>
                 </div>
             </div>
 
             <!-- Actions -->
-            <div class="card shadow mb-4">
+            {{-- <div class="card shadow mb-4">
                 <div class="card-header py-3">
                     <h6 class="m-0 font-weight-bold text-primary">Thao tác</h6>
                 </div>
@@ -355,7 +358,7 @@
                         @endif
                     </div>
                 </div>
-            </div>
+            </div> --}}
         </div>
     </div>
 </div>
@@ -663,3 +666,4 @@ window.addEventListener('afterprint', function() {
 }
 </style>
 @endpush
+

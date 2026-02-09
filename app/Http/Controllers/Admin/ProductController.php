@@ -47,9 +47,9 @@ class ProductController extends Controller
             'description' => 'required|string',
             'price' => 'required|numeric|min:0|max:999999999.99',
             'stock_quantity' => 'required|integer|min:0',
-            'unit' => 'required|string|in:kg,gram,bó,gói,hộp,chai,lon,cái,chiếc,lít',
+            'unit' => 'required|string|in:kg,gram,quả,bó,gói,hộp,chai,lon,cái,chiếc,lít',
             'category_id' => 'required|exists:categories,id',
-            'image_url' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', 
+            'image_url' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ], [
             // Custom validation messages
             'name.required' => 'Tên sản phẩm là bắt buộc.',
@@ -100,7 +100,6 @@ class ProductController extends Controller
             return redirect()
                 ->route('admin.products.index')
                 ->with('success', 'Sản phẩm đã được tạo thành công!');
-
         } catch (\Exception $e) {
             // Delete uploaded image if product creation fails
             if (isset($imagePath) && $imagePath) {
@@ -154,16 +153,15 @@ class ProductController extends Controller
         return redirect()->route('admin.products.index')->with('success', 'Xóa sản phẩm thành công.');
     }
     protected function generateUniqueSlug($name)
-{
-    $slug = \Str::slug($name);
-    $originalSlug = $slug;
-    $counter = 1;
+    {
+        $slug = \Str::slug($name);
+        $originalSlug = $slug;
+        $counter = 1;
 
-    while (\App\Models\Product::where('slug', $slug)->exists()) {
-        $slug = $originalSlug . '-' . $counter++;
+        while (\App\Models\Product::where('slug', $slug)->exists()) {
+            $slug = $originalSlug . '-' . $counter++;
+        }
+
+        return $slug;
     }
-
-    return $slug;
-}
-
 }
